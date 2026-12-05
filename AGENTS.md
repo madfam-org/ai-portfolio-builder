@@ -1,6 +1,6 @@
 # ai-portfolio-builder (MADFAM CV) — agent operating guide
 
-> Last Updated: 2026-11-26
+> Last Updated: 2026-12-05
 
 <!-- MADFAM-AGENTS-CANONICAL v1 -->
 
@@ -141,6 +141,7 @@ Kubernetes Service publishes 80; every `enclii.yaml` domain pins `port: 80`. Fla
 | `apps/web/src/server/ingest/{robots,html,fetcher}.ts` | job-link intake on hostile input (linear robots.txt matching, shallow HTML reader, DNS inside the deadline); `test/ingest-hardening.test.ts` |
 | `apps/web/test-pg/r2-gaps.pg.test.ts` | the 2026-11-21 audit gaps over real Postgres: owner document delete, withdrawing a published document, the OCR route's job ceiling |
 | `apps/web/src/server/api/match.ts` | the AI-free job match, `keyword-overlap-v3`; `test/match.test.ts` |
+| `scripts/mcp-server/` | a local stdio MCP with one argument-free tool, `get_template_catalogue`: template counts and ids per kind, from a checked-in projection of `TEMPLATE_REGISTRY` (no network, no person's data). Its own lockfile, outside the workspace and the image; `catalogue.test.mjs` fails when the projection drifts from the registry, so a new template updates `src/catalogue.json` in the same PR |
 
 ## Commands
 
@@ -177,6 +178,8 @@ service container, as the `cv_app` role; fails on fewer than 55 passing tests), 
 `npx playwright install --with-deps chromium`, the built server, its own Postgres service; fails on fewer than 110
 passing specs or any failed, flaky or skipped; raise the floor when a PR adds specs; a failed run uploads the
 Playwright traces as `e2e-traces`, kept 7 days), `guards` (file size, forbidden-domain grep, the Node pin and `--ignore-scripts`),
+`mcp` (`scripts/mcp-server`: its own frozen install, ≥ 5 passing tests and none skipped: the registry drift check, the
+projection's contract and a stdio session with the official MCP client),
 `secrets` (gitleaks over every commit after the legacy base `7959f356`, plus the checked-out tree;
 the legacy history was scanned in full by the 2026-10-22 audit). Dependabot (`.github/dependabot.yml`): docker and github-actions weekly; **npm is off by owner ruling (2026-11-22)**, so npm
 versions move by hand in pull requests. `image.yml` builds the Dockerfile on

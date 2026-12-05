@@ -253,6 +253,43 @@ jobs:
           if [ -n "$bare" ]; then echo "$bare"; echo "node-pin: installs=$installs FAIL (every install takes --ignore-scripts)"; exit 1; fi
           echo "node-pin: node=$nvmrc installs=$installs all --ignore-scripts OK"
 
+  mcp:
+    # scripts/mcp-server: the local stdio MCP that projects the product template catalogue (counts and ids per kind).
+    # Its own lockfile, outside the pnpm workspace and the image. The tests make no network request; one of them fails
+    # when the checked-in projection drifts from TEMPLATE_REGISTRY (apps/web/src/lib/templates.ts).
+    name: MCP template catalogue (drift, contract, stdio session)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - name: pnpm from corepack
+        run: |
+          set -euo pipefail
+          corepack enable
+          pnpm --version
+      - name: Install (its own frozen lockfile, no package scripts)
+        working-directory: scripts/mcp-server
+        run: pnpm install --ignore-workspace --frozen-lockfile --ignore-scripts
+      - name: MCP tests (node:test; fail closed, read-proof)
+        working-directory: scripts/mcp-server
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/mcp-tests.log"
+          status=0
+          pnpm test > "$out" 2>&1 || status=$?
+          cat "$out"
+          if [ "$status" != 0 ]; then echo "mcp: FAIL exit=$status"; exit "$status"; fi
+          pass=$(grep -E ' pass [0-9]+$' "$out" | awk '{print $NF}' | tail -1)
+          fail=$(grep -E ' fail [0-9]+$' "$out" | awk '{print $NF}' | tail -1)
+          skipped=$(grep -E ' skipped [0-9]+$' "$out" | awk '{print $NF}' | tail -1)
+          if [ -z "$pass" ] || [ "$pass" -lt 5 ] || [ "$fail" != 0 ] || [ "${skipped:-0}" != 0 ]; then echo "mcp: tests pass=${pass:-none} fail=${fail:-none} skipped=${skipped:-none} FAIL (expected >= 5 passing, none failed or skipped)"; exit 1; fi
+          echo "mcp: tests pass=$pass fail=$fail OK"
+
   secrets:
     name: Secret scan (gitleaks)
     runs-on: ubuntu-24.04
