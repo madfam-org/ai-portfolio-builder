@@ -1,0 +1,9 @@
+{
+  "total_templates": 9,
+  "kinds": [
+    { "kind": "cv", "templates": 3, "template_ids": ["base", "compacto", "clasico"] },
+    { "kind": "portfolio", "templates": 2, "template_ids": ["base", "lista"] },
+    { "kind": "presentation", "templates": 2, "template_ids": ["base", "contraste"] },
+    { "kind": "cover_letter", "templates": 2, "template_ids": ["base", "formal"] }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@cv/template-catalogue-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "description": "Local stdio reader for MADFAM CV's product template catalogue (counts and ids per document kind)",
+  "type": "module",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=22.18 <23"
+  },
+  "bin": {
+    "cv-template-catalogue-mcp": "./src/cli.mjs"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "start": "node src/cli.mjs",
+    "test": "node --test --test-reporter=spec"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  }
+}
