@@ -236,6 +236,8 @@ test.describe.serial('bilingual profile text (synthetic persona)', () => {
     await langForm.getByLabel('Idioma', { exact: true }).selectOption('en');
     await expect(langForm.getByLabel('Nombre del idioma (obligatorio)')).toHaveValue('Inglés');
     await langForm.getByRole('button', { name: 'Guardar cambios', exact: true }).click();
+    // The list may already show the previous badges while the save is in flight.
+    await expect(langForm).toHaveCount(0);
     await expect(languages.first().getByTestId('item-missing-translation')).toHaveCount(0);
     await expect(languages.nth(1).getByTestId('item-missing-translation')).toHaveText('Falta 1 texto en inglés');
 
