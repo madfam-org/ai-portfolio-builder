@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "product": "cv",
+  "service": "ai-portfolio-builder",
+  "owner": "ai-portfolio-builder",
+  "coverage": "partial",
+  "source_revision": "ef19cddeeb6b12f7e58b845455e24ae758bf4ed3",
+  "observed_at": "2026-12-09T13:18:22+00:00",
+  "capabilities": [
+    {
+      "id": "document-preview",
+      "label": "Previsualizar un documento",
+      "job": "Revisar la vista previa de un documento propio antes de imprimirlo.",
+      "audience": "platform_users",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/ai-portfolio-builder/blob/ef19cddeeb6b12f7e58b845455e24ae758bf4ed3/apps/web/src/app/h/app/[locale]/documentos/[id]/vista-previa/page.tsx",
+      "surfaces": [
+        {
+          "kind": "browser",
+          "entry": "/[locale]/documentos/[id]/vista-previa",
+          "action": "read",
+          "access": "member",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/ai-portfolio-builder/blob/ef19cddeeb6b12f7e58b845455e24ae758bf4ed3/apps/web/src/app/h/app/[locale]/documentos/[id]/vista-previa/page.tsx"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "template-catalogue",
+      "label": "Consultar las plantillas",
+      "job": "Leer el catálogo local de plantillas de currículum.",
+      "audience": "platform_users",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/ai-portfolio-builder/blob/ef19cddeeb6b12f7e58b845455e24ae758bf4ed3/scripts/mcp-server/README.md",
+      "surfaces": [
+        {
+          "kind": "mcp",
+          "entry": "get_template_catalogue",
+          "action": "read",
+          "access": "local_client",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/ai-portfolio-builder/blob/ef19cddeeb6b12f7e58b845455e24ae758bf4ed3/scripts/mcp-server/README.md",
+          "setup": "scripts/mcp-server/README.md"
+        }
+      ],
+      "offers": []
+    }
+  ]
+}
