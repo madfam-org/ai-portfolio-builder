@@ -12,7 +12,7 @@
 # - Every COPY source below is mirrored in the `paths` of .github/workflows/build-deploy.yml and the trigger
 #   paths of .github/workflows/image.yml.
 
-FROM node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a AS build
+FROM node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498 AS build
 ENV NEXT_TELEMETRY_DISABLED=1 \
     CI=true \
     COREPACK_ENABLE_DOWNLOAD_PROMPT=0
@@ -30,7 +30,7 @@ COPY apps/web apps/web
 RUN pnpm --filter @cv/web run build \
  && test -f apps/web/.next/standalone/apps/web/server.js
 
-FROM node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a AS runtime
+FROM node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498 AS runtime
 
 LABEL org.opencontainers.image.source="https://github.com/madfam-org/ai-portfolio-builder" \
       org.opencontainers.image.licenses="AGPL-3.0-only" \
