@@ -4,24 +4,26 @@
   "service": "ai-portfolio-builder",
   "owner": "ai-portfolio-builder",
   "coverage": "partial",
-  "source_revision": "ef19cddeeb6b12f7e58b845455e24ae758bf4ed3",
-  "observed_at": "2026-12-09T13:18:22+00:00",
+  "source_revision": "5e12027b396c3c19e22528e9210ba4d4c191f998",
+  "observed_at": "2026-12-28T07:59:43+00:00",
   "capabilities": [
     {
       "id": "document-preview",
       "label": "Previsualizar un documento",
-      "job": "Revisar la vista previa de un documento propio antes de imprimirlo.",
-      "audience": "platform_users",
+      "job": "Revisar el contenido y la presentación de un documento propio antes de imprimirlo.",
+      "audience": "member",
       "lifecycle": "implemented",
-      "evidence_url": "https://github.com/madfam-org/ai-portfolio-builder/blob/ef19cddeeb6b12f7e58b845455e24ae758bf4ed3/apps/web/src/app/h/app/[locale]/documentos/[id]/vista-previa/page.tsx",
+      "evidence_url": "https://github.com/madfam-org/ai-portfolio-builder/blob/5e12027b396c3c19e22528e9210ba4d4c191f998/apps/web/src/app/h/app/%5Blocale%5D/documentos/%5Bid%5D/vista-previa/page.tsx#L30-L64",
       "surfaces": [
         {
           "kind": "browser",
-          "entry": "/[locale]/documentos/[id]/vista-previa",
+          "entry": "/documentos/[id]/vista-previa",
           "action": "read",
           "access": "member",
           "observed": "source_reviewed",
-          "evidence_url": "https://github.com/madfam-org/ai-portfolio-builder/blob/ef19cddeeb6b12f7e58b845455e24ae758bf4ed3/apps/web/src/app/h/app/[locale]/documentos/[id]/vista-previa/page.tsx"
+          "evidence_url": "https://github.com/madfam-org/ai-portfolio-builder/blob/5e12027b396c3c19e22528e9210ba4d4c191f998/apps/web/src/app/h/app/%5Blocale%5D/documentos/%5Bid%5D/vista-previa/page.tsx#L30-L64",
+          "setup": "Aplicación privada por invitación. Las rutas en español no llevan prefijo. En inglés se antepone /en.",
+          "first_action": "Abrir la vista previa desde el documento."
         }
       ],
       "offers": []
@@ -29,10 +31,10 @@
     {
       "id": "template-catalogue",
       "label": "Consultar las plantillas",
-      "job": "Leer el catálogo local de plantillas de currículum.",
-      "audience": "platform_users",
+      "job": "Comprobar cuántas plantillas hay para cada tipo de documento y consultar sus identificadores sin abrir un perfil.",
+      "audience": "developer",
       "lifecycle": "implemented",
-      "evidence_url": "https://github.com/madfam-org/ai-portfolio-builder/blob/ef19cddeeb6b12f7e58b845455e24ae758bf4ed3/scripts/mcp-server/README.md",
+      "evidence_url": "https://github.com/madfam-org/ai-portfolio-builder/blob/5e12027b396c3c19e22528e9210ba4d4c191f998/scripts/mcp-server/src/catalogue.mjs#L37-L63",
       "surfaces": [
         {
           "kind": "mcp",
@@ -40,8 +42,115 @@
           "action": "read",
           "access": "local_client",
           "observed": "source_reviewed",
-          "evidence_url": "https://github.com/madfam-org/ai-portfolio-builder/blob/ef19cddeeb6b12f7e58b845455e24ae758bf4ed3/scripts/mcp-server/README.md",
-          "setup": "scripts/mcp-server/README.md"
+          "evidence_url": "https://github.com/madfam-org/ai-portfolio-builder/blob/5e12027b396c3c19e22528e9210ba4d4c191f998/scripts/mcp-server/src/cli.mjs#L9-L31",
+          "server": "MADFAM CV template catalogue",
+          "transport": "stdio",
+          "setup": "Servidor local de plantillas. La herramienta se consulta sin argumentos."
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "profile-editor",
+      "label": "Organizar el perfil profesional",
+      "job": "Añadir, editar y ordenar los elementos del perfil que se pueden utilizar en distintos documentos.",
+      "audience": "member",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/ai-portfolio-builder/blob/5e12027b396c3c19e22528e9210ba4d4c191f998/apps/web/src/components/profile/ProfileEditor.tsx#L144-L200",
+      "surfaces": [
+        {
+          "kind": "browser",
+          "entry": "/perfil",
+          "action": "write",
+          "access": "member",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/ai-portfolio-builder/blob/5e12027b396c3c19e22528e9210ba4d4c191f998/apps/web/src/app/h/app/%5Blocale%5D/perfil/page.tsx#L17-L19",
+          "setup": "Aplicación privada por invitación. Las rutas en español no llevan prefijo. En inglés se antepone /en.",
+          "first_action": "Editar un elemento del perfil o añadir uno nuevo."
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "job-board",
+      "label": "Dar seguimiento a vacantes",
+      "job": "Guardar una vacante y actualizar el estado de la candidatura en el tablero personal.",
+      "audience": "member",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/ai-portfolio-builder/blob/5e12027b396c3c19e22528e9210ba4d4c191f998/apps/web/src/components/jobs/JobsBoard.tsx#L34-L69",
+      "surfaces": [
+        {
+          "kind": "browser",
+          "entry": "/empleos",
+          "action": "write",
+          "access": "member",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/ai-portfolio-builder/blob/5e12027b396c3c19e22528e9210ba4d4c191f998/apps/web/src/app/h/app/%5Blocale%5D/empleos/page.tsx#L14-L21",
+          "setup": "Aplicación privada por invitación. Las rutas en español no llevan prefijo. En inglés se antepone /en.",
+          "first_action": "Elegir una vacante guardada o registrar una nueva."
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "job-match",
+      "label": "Comparar el perfil con una vacante",
+      "job": "Revisar los términos del anuncio que aparecen en el perfil y detectar los que faltan. La comparación es por palabras clave.",
+      "audience": "member",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/ai-portfolio-builder/blob/5e12027b396c3c19e22528e9210ba4d4c191f998/apps/web/src/components/jobs/MatchPanel.tsx#L35-L92",
+      "surfaces": [
+        {
+          "kind": "browser",
+          "entry": "/empleos/[id]",
+          "action": "read",
+          "access": "member",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/ai-portfolio-builder/blob/5e12027b396c3c19e22528e9210ba4d4c191f998/apps/web/src/app/h/app/%5Blocale%5D/empleos/%5Bid%5D/page.tsx#L15-L20",
+          "setup": "Aplicación privada por invitación. Las rutas en español no llevan prefijo. En inglés se antepone /en.",
+          "first_action": "Abrir una vacante y consultar las coincidencias con el perfil."
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "application-drafts",
+      "label": "Preparar borradores para una vacante",
+      "job": "Seleccionar y ordenar la experiencia relevante para crear borradores adaptados a una vacante sin modificar el perfil original.",
+      "audience": "member",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/ai-portfolio-builder/blob/5e12027b396c3c19e22528e9210ba4d4c191f998/apps/web/src/components/jobs/TailorWorkspace.tsx#L152-L183",
+      "surfaces": [
+        {
+          "kind": "browser",
+          "entry": "/empleos/[id]/adaptar",
+          "action": "write",
+          "access": "member",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/ai-portfolio-builder/blob/5e12027b396c3c19e22528e9210ba4d4c191f998/apps/web/src/app/h/app/%5Blocale%5D/empleos/%5Bid%5D/adaptar/page.tsx#L11-L15",
+          "setup": "Aplicación privada por invitación. Las rutas en español no llevan prefijo. En inglés se antepone /en.",
+          "first_action": "Elegir qué elementos del perfil incluir en los borradores."
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "document-print",
+      "label": "Preparar una copia para imprimir",
+      "job": "Abrir la vista de impresión del documento y usar las opciones del navegador para imprimir o guardar como PDF.",
+      "audience": "member",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/ai-portfolio-builder/blob/5e12027b396c3c19e22528e9210ba4d4c191f998/apps/web/src/app/h/app/%5Blocale%5D/documentos/ui/PrintView.tsx#L134-L139",
+      "surfaces": [
+        {
+          "kind": "browser",
+          "entry": "/documentos/[id]/imprimir",
+          "action": "read",
+          "access": "member",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/ai-portfolio-builder/blob/5e12027b396c3c19e22528e9210ba4d4c191f998/apps/web/src/app/h/app/%5Blocale%5D/documentos/%5Bid%5D/imprimir/page.tsx#L23-L40",
+          "setup": "Aplicación privada por invitación. Las rutas en español no llevan prefijo. En inglés se antepone /en.",
+          "first_action": "Revisar la presentación en papel y abrir el diálogo de impresión."
         }
       ],
       "offers": []
