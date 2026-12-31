@@ -31,7 +31,8 @@ test('the controller, the address, the mailbox and the authority are the current
   for (const locale of LOCALES) {
     const all = text(locale);
     assert.match(all, /Innovaciones MADFAM S\.A\.S\. de C\.V\./, locale);
-    assert.match(all, /Río Pánuco 101.*62290.*Cuernavaca, Morelos/, locale);
+    assert.match(all, /Cuernavaca, Morelos/, locale);
+    assert.doesNotMatch(all, /C\.P\.\s*\d{5}|\bCol\.\s/, `${locale}: the city and the state only, never a street or a postcode`);
     assert.match(all, /privacy@madfam\.io/, locale);
     assert.match(all, /Secretaría Anticorrupción y Buen Gobierno/, locale);
     assert.doesNotMatch(all, /\bINAI\b|Instituto Nacional de Transparencia/, `${locale}: the extinct authority is never named`);
