@@ -28,6 +28,6 @@ resources:
 # that never resolves, so nothing ran unpinned). The workload names the image with a `:latest` decoy that this block
 # rewrites to the digest (the rendered manifest carries no tag at all).
 images:
-- digest: sha256:d2f3705ab369c5f52f3e45f5d5992568e15f4f7d710658b420539f00483385be
+- digest: sha256:e81075b81fbad60deda53d74d33674806b1a472660ab7007e8c99d96ce9d7993
   name: ghcr.io/madfam-org/cv
   newName: ghcr.io/madfam-org/cv
