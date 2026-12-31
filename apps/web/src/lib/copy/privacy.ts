@@ -8,8 +8,8 @@
  * Secretaría Anticorrupción y Buen Gobierno). The section ids below map to art. 15's fractions; a unit test keeps
  * every one of them present in both languages.
  *
- * STATUS: APPROVED by the owner on 2026-11-16 (version 2026-11-16.1: the profile also holds recommendations received;
- * 2026-11-15.3 was approved on 2026-11-15). A later change to the text returns it to `draft` with what is pending,
+ * STATUS: APPROVED by the owner on 2026-12-31 (version 2026-12-31.1: the domicile gives the city and the state only;
+ * 2026-11-16.1, with recommendations received, was approved on 2026-11-16 and 2026-11-15.3 on 2026-11-15). A later change to the text returns it to `draft` with what is pending,
  * until the owner approves again; the page shows either state.
  * Every statement describes code that exists (R85); when the product changes what it does with personal data,
  * this file changes in the same pull request and `version` moves.
@@ -17,9 +17,9 @@
 import type { Locale } from '../routing.ts';
 
 export const PRIVACY_NOTICE = {
-  version: '2026-11-16.1',
+  version: '2026-12-31.1',
   status: 'approved' as 'draft' | 'approved',
-  updated: '2026-11-16',
+  updated: '2026-12-31',
   mailbox: 'privacy@madfam.io',
   /** Open points, by key; the copy below names each in both languages. Empty when approved. */
   pending: [] as readonly string[],
@@ -59,7 +59,7 @@ export function privacyPath(locale: Locale): string {
   return locale === 'en' ? '/en/privacidad' : '/privacidad';
 }
 
-const ADDRESS = 'Río Pánuco 101, Col. Vista Hermosa, C.P. 62290, Cuernavaca, Morelos, México';
+const ADDRESS = 'Cuernavaca, Morelos, México';
 
 export const PRIVACY_COPY: Record<Locale, PrivacyCopy> = {
   es: {
@@ -211,7 +211,7 @@ export const PRIVACY_COPY: Record<Locale, PrivacyCopy> = {
         id: 'responsable',
         title: 'Who is responsible for your data',
         body: [
-          `Innovaciones MADFAM S.A.S. de C.V. (“MADFAM”), domiciled at ${ADDRESS}, is the controller of the personal data you enter in {name} (cv.madfam.io and its associated sites).`,
+          `Innovaciones MADFAM S.A.S. de C.V. (“MADFAM”), domiciled in ${ADDRESS}, is the controller of the personal data you enter in {name} (cv.madfam.io and its associated sites).`,
           'Its personal data protection department handles everything about your data at privacy@madfam.io.',
         ],
       },
